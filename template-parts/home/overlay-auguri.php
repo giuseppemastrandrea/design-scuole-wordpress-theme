@@ -2,7 +2,7 @@
 /**
  * Overlay con immagine di auguri, mostrato all'apertura della homepage.
  *
- * Appare una volta per sessione del browser, solo tra $inizio e $fine.
+ * Appare a ogni caricamento della homepage, solo tra $inizio e $fine.
  * Le date sono verificate anche in JavaScript, perché la pagina può essere servita dalla cache.
  */
 
@@ -39,20 +39,15 @@ $alt = "Buon Natale. La comunità scolastica del Panetti Pitagora augura buone f
 <script>
 (function () {
 	var overlay = document.getElementById('overlay-auguri');
-	var chiave = 'overlay-auguri-2026';
 	var adesso = Date.now() / 1000;
 
 	if (!overlay.showModal || adesso < +overlay.dataset.inizio || adesso >= +overlay.dataset.fine) return;
-	try {
-		if (sessionStorage.getItem(chiave)) return;
-	} catch (e) {}
 
 	overlay.querySelector('button').addEventListener('click', function () { overlay.close(); });
 	// clic sullo sfondo scuro
 	overlay.addEventListener('click', function (e) { if (e.target === overlay) overlay.close(); });
 	overlay.addEventListener('close', function () {
 		document.documentElement.classList.remove('overlay-auguri-aperto');
-		try { sessionStorage.setItem(chiave, '1'); } catch (e) {}
 	});
 
 	document.documentElement.classList.add('overlay-auguri-aperto');
