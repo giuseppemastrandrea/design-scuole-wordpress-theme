@@ -63,4 +63,6 @@ get_header();
         ?>
     </main>
 <?php
+get_template_part("template-parts/home/overlay-auguri");
+
 get_footer();
